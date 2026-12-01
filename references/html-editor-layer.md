@@ -46,12 +46,12 @@
 ## 5. 单页余量怎么算
 
 ```
-余量 = 297 −（内容底 − 页面顶 + 9mm 底边距）
+余量 = 297 −（内容底 − 页面顶 + 页面底部内边距 10mm）
 ```
 
 用 `.page` 的宽度当比例尺（=210mm），所以页面缩放不影响读数。小于 10mm 显示黄字「只剩 Xmm，再加一行就可能超出」，小于 0 显示红字。
 
-**注意与 `render_pdf.mjs` 的 `bottomSpaceMm` 差 9mm：**后者是「内容底到纸张底」，含那 9mm 底边距。判断"还能加多少"看编辑层或 [measure_layout.mjs](../scripts/measure_layout.mjs)，不要拿 `bottomSpaceMm` 当余量，否则会以为还有 12mm 可用而实际只剩 3mm。
+**注意与 `render_pdf.mjs` 的 `bottomSpaceMm` 差 10mm：**后者是「内容底到纸张底」，含那 10mm 底边距。判断"还能加多少"看编辑层或 [measure_layout.mjs](../scripts/measure_layout.mjs)，不要拿 `bottomSpaceMm` 当余量，否则会以为还有 12mm 可用而实际只剩 2mm。
 
 ## 6. 改动编辑层时的注意事项
 

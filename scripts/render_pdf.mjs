@@ -25,22 +25,27 @@ async function main() {
       const container = document.querySelector('.page');
       if (!container) throw new Error('缺少 .page 容器，请使用提供的模板。');
       const rect = container.getBoundingClientRect();
-      const wrappedLabels = [...document.querySelectorAll('.kv-row > div:first-child')].filter(node => {
+      const wrappedLabels = [...document.querySelectorAll('.bullets.skills li b')].filter(node => {
         const range = document.createRange(); range.selectNodeContents(node);
         return range.getClientRects().length !== 1;
       }).map(node => node.textContent.trim());
+      const wrappedTitles = [...document.querySelectorAll('.section-title')].filter(node => {
+        const lh = parseFloat(getComputedStyle(node).lineHeight) || 0;
+        return lh > 0 && node.getBoundingClientRect().height > lh * 1.6;
+      }).map(node => node.textContent.trim());
       const brokenImages = [...document.images].filter(img => !img.complete || img.naturalWidth === 0).map(img => img.getAttribute('src'));
-      const elements = [...container.querySelectorAll('li,.item-head,.edu-row,.kv-row,.header,.section-title,img')];
+      const elements = [...container.querySelectorAll('li,.item-head,.edu-row,.header,.section-title,img')];
       const contentBottom = Math.max(rect.top, ...elements.map(node => node.getBoundingClientRect().bottom));
       const horizontalOverflow = elements.some(node => {
         const r = node.getBoundingClientRect();
         return r.left < rect.left - 1 || r.right > rect.right + 1 || node.scrollWidth > node.clientWidth + 2;
       });
       return { pageWidth: rect.width, pageHeight: rect.height, contentBottom: contentBottom - rect.top,
-        bottomSpaceMm: (rect.bottom - contentBottom) * 25.4 / 96, wrappedLabels, brokenImages, horizontalOverflow };
+        bottomSpaceMm: (rect.bottom - contentBottom) * 25.4 / 96, wrappedLabels, wrappedTitles, brokenImages, horizontalOverflow };
     });
     if (metrics.brokenImages.length) throw new Error(`图片无法加载：${metrics.brokenImages.join('、')}`);
-    if (metrics.wrappedLabels.length) throw new Error(`技能标签换行：${metrics.wrappedLabels.join('、')}`);
+    if (metrics.wrappedLabels.length || metrics.wrappedTitles.length)
+      throw new Error(`标题或技能标签换行：${[...metrics.wrappedTitles, ...metrics.wrappedLabels].join('、')}`);
     if (metrics.horizontalOverflow) throw new Error('检测到横向溢出，请缩短文本或修正局部结构，不要缩小全局字号。');
     if (metrics.pageHeight > 297 / 25.4 * 96 + 1 || Math.abs(metrics.pageWidth - 210 / 25.4 * 96) > 1)
       throw new Error('内容超出单页 A4 或页面宽度不正确，请先调整正文。');
