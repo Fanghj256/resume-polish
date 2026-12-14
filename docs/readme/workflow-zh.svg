@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="222" viewBox="0 0 900 222" role="img" aria-labelledby="title" lang="zh-CN" fill="#151515" font-family="Arial, 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <title id="title">简历衣柜 → 拆解 JD → 匹配打分 → 生成简历 → 投递前质检</title>
+  <rect width="900" height="222" fill="#fafaf9"/>
+  <g fill="none" stroke="#171717" stroke-width="1.8">
+    <g transform="translate(98 46)">
+      <path d="M-24-17h18l6 6h23v30h-47z" fill="#dededb"/>
+      <path d="M-18-6v-14h34v14 M-12-14H9"/>
+      <path d="M-24 19l4-25h48l-5 25z" fill="#fff"/>
+      <path d="M-5 2H10v6H-5z"/>
+    </g>
+    <g transform="translate(274 46)">
+      <path d="M-20 20v-42h32v16 M-20 20H0 M-14-15H5 M-14-9H0 M-14-3h6 M-14 3h5"/>
+      <circle cx="7" cy="6" r="12" fill="#fff"/>
+      <path d="M15 15l10 10" stroke-width="4"/>
+      <path d="M1 3h12 M1 9h8"/>
+    </g>
+    <g transform="translate(450 46)">
+      <rect x="-24" y="-19" width="48" height="38"/>
+      <path d="M-24-10H24 M-12-10v29 M-24 0H24 M-24 10H24"/>
+      <path d="M-7-5H16 M-7 5H5 M-7 15H10" stroke-width="4"/>
+    </g>
+    <g transform="translate(626 46)">
+      <path d="M-23 14v-36H7v6 M-23 14h8 M-17-15h4 M-17-9h4 M-17-3h4"/>
+      <path d="M-10-14h22l9 9v27h-31z M12-14v9h9"/>
+      <path d="M-4-4H6 M-4 2H15 M-4 7H15 M-4 12H10"/>
+    </g>
+    <g transform="translate(802 46)">
+      <path d="M15-6v-15h-35v42h35v-8 M-14-14H8 M-14-7h10 M-14 0h8 M-14 7h8 M-14 14H0"/>
+      <path d="M-1 4l8 8 19-22" stroke-width="4"/>
+    </g>
+  </g>
+  <path d="M145 46h82l-7-6m7 6-7 6 M321 46h82l-7-6m7 6-7 6 M497 46h82l-7-6m7 6-7 6 M673 46h82l-7-6m7 6-7 6" stroke="#555" stroke-width="1.5" fill="none"/>
+  <g text-anchor="middle">
+    <g transform="translate(98 0)">
+      <text y="98" font-family="'Times New Roman', 'Liberation Serif', 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" font-style="italic">01</text>
+      <text y="124" font-family="'Times New Roman', 'Liberation Serif', 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif" font-size="22" font-weight="bold">简历衣柜</text>
+      <text y="149" font-size="14.5" fill="#474747">建一次，随时补充</text>
+    </g>
+    <g transform="translate(274 0)">
+      <text y="98" font-family="'Times New Roman', 'Liberation Serif', 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" font-style="italic">02</text>
+      <text y="124" font-family="'Times New Roman', 'Liberation Serif', 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif" font-size="22" font-weight="bold">拆解 JD</text>
+      <text y="149" font-size="14.5" fill="#474747">门槛与加分项</text>
+    </g>
+    <g transform="translate(450 0)">
+      <text y="98" font-family="'Times New Roman', 'Liberation Serif', 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" font-style="italic">03</text>
+      <text y="124" font-family="'Times New Roman', 'Liberation Serif', 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif" font-size="22" font-weight="bold">匹配打分</text>
+      <text y="149" font-size="14.5" fill="#474747">可选 · 1–5 分</text>
+    </g>
+    <g transform="translate(626 0)">
+      <text y="98" font-family="'Times New Roman', 'Liberation Serif', 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" font-style="italic">04</text>
+      <text y="124" font-family="'Times New Roman', 'Liberation Serif', 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif" font-size="22" font-weight="bold">生成简历</text>
+      <text y="149" font-size="14.5" fill="#474747">可编辑 HTML + PDF</text>
+    </g>
+    <g transform="translate(802 0)">
+      <text y="98" font-family="'Times New Roman', 'Liberation Serif', 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif" font-size="17" font-style="italic">05</text>
+      <text y="124" font-family="'Times New Roman', 'Liberation Serif', 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif" font-size="22" font-weight="bold">投递前质检</text>
+      <text y="149" font-size="14.5" fill="#474747">核对事实与隐私</text>
+    </g>
+    <path d="M802 166V191H643 M257 191H98V166l-6 7m6-7 6 7" fill="none" stroke="#171717" stroke-width="1.5"/>
+    <text x="450" y="197" font-size="16">核实后更新衣柜，下个岗位从第 2 步开始</text>
+  </g>
+</svg>
