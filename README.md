@@ -1,6 +1,6 @@
 **中文** | [English](README.en.md)
 
-![Resume Polish · 单页中文简历](docs/readme/masthead-zh.svg)
+![Resume Polish · 五步单页中文简历](assets/readme/hero.webp)
 
 <table>
 <tr>
