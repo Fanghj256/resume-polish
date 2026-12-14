@@ -1,6 +1,6 @@
 [中文](README.md) | **English**
 
-# ![Resume Polish · One-page Chinese resume](docs/readme/masthead-en.svg)
+![Resume Polish · One-page Chinese resume](docs/readme/masthead-en.svg)
 
 <table>
 <tr>
