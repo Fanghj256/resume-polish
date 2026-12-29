@@ -1,30 +1,18 @@
 <!--
-  resume.html — resume-polish skill template
-  ──────────────────────────────────────────
-  版式基准：SimSun 正文与标题 + Times New Roman 数字，
-  16mm 左右边距，区块标题「中文 | ENGLISH」带整行下划线，
-  空心方形项目符号。版式效果见 examples/preview.png（虚构示例）。
-
+  resume.html — resume-polish v2.0 default template (现代线条版)
+  ──────────────────────────────────────────────────────────────
   RULES:
-  - Do NOT modify the <style> block. The CSS is calibrated for A4 single-page.
-  - Replace ONLY the {{placeholders}} in the <body>.
-  - For repeating sections (实习 / 实践 / 校园), copy the entire <div class="item">…</div>
-    block as needed. The CSS handles spacing automatically.
-  - 每条 bullet 以 `<b>能力标签：</b>` 起手，正文按五要素写：
-    动词 → 场景/问题 → 方案 → 量化结果 (see ../style-guide.md)。
-  - 页首不放「意向岗位」行：岗位名只用于 <title>（导出 PDF 的文档标题）。
-  - Section order is fixed: 教育经历 → 实习经历 → 实践经历 → 校园经历 → 技能与补充信息.
-    实习经历是篇幅重心；实践经历按岗位相关性排序，同等相关性按时间倒序。
-  - 末尾「技能与补充信息」固定四行，用 bullets 写，不改成表格/标签列：
-    专业技能 / 语言能力 / 荣誉奖项 / 兴趣爱好。没有的整行删掉，不编。
-  - 照片：有合适本人照片时，把 <img class="photo"> 那行的注释去掉，并把照片放到
-    assets/portrait.jpg；不要照片就整行删除。照片绝对定位在右上，压住页首但不占正文宽度。
-  - KEEP the editor layer as is: <style id="editor-layer">, the .toolbar markup,
-    the .stage / .doc wrappers and the trailing <script>. It is screen-only,
-    hidden in print, and verified not to change the exported PDF.
-  - Wrap only the phone and the email in <span class="pii"> (privacy mask).
-    Never wrap URLs inside bullet text: it changes justification and line breaks.
-  - Read ../references/html-editor-layer.md before changing any of it.
+  - Do NOT modify the <style> block. The CSS is calibrated for A4 single-page & ATS text order.
+  - Replace ONLY the {{placeholders}} in <div class="doc" id="doc">.
+  - Classic high-contrast black-block variant is preserved at templates/resume-classic.html.
+  - Header is smart-adaptive: keep {{target_line}} if helpful for role clarity (remove if not needed);
+    keep portfolio/GitHub link in .contact without wrapping URLs in <span class="pii">.
+  - 「核心定位」section is OPTIONAL: keep (1–2 lines max) only for cross-major / multi-track
+    persona anchoring, and NEVER repeat bullets/numbers below; delete the whole section otherwise.
+  - Bullets use value-oriented 3-part structure: <b>能力标签：</b>痛点/场景 → 动作与取舍 → 核心业务结果.
+    Bold ONLY the leading capability label; keep bullet body and .summary regular weight (no mid-sentence AI-style bolding). No (draft)/(团队成果)/artifact-counting fluff.
+  - KEEP the editor layer intact: <style id="editor-layer">, .toolbar, .stage/.doc wrappers, trailing <script>.
+  - Wrap ONLY phone and email in <span class="pii">.
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -45,17 +33,17 @@
     margin: 0;
     padding: 0;
     background: #fff;
-    color: #333;
-    font-family: "Times New Roman", "Times", "SimSun", "宋体",
-                 "Songti SC", "STSong", "Noto Serif CJK SC", serif;
-    font-size: 10pt;
-    line-height: 1.42;
+    color: #222;
+    font-family: "PingFang SC", "Noto Sans SC", "Source Han Sans SC",
+                 "Microsoft YaHei", "Hiragino Sans GB", "Segoe UI",
+                 "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.1pt;
+    line-height: 1.43;
   }
   .page {
-    position: relative;
     width: 210mm;
     min-height: 297mm;
-    padding: 12.25mm 16mm 10mm 16mm;
+    padding: 10.5mm 14mm 9mm 14mm;
     margin: 0 auto;
     background: #fff;
   }
@@ -64,175 +52,203 @@
   .header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 3.8pt;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1.2pt solid #1c1c1e;
+    margin-bottom: 7px;
   }
   .header-left {
     min-width: 0;
-    max-width: calc(100% - 25mm);
+    flex: 1 1 auto;
+  }
+  .header-top {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
   }
   .header-left .name {
-    font-size: 19pt;
+    font-size: 20pt;
     font-weight: 700;
-    letter-spacing: 0;
+    letter-spacing: 2px;
     line-height: 1.1;
-    color: #000;
+    color: #111;
+  }
+  .header-left .target {
+    font-size: 9.6pt;
+    font-weight: 600;
+    color: #333;
   }
   .header-left .contact {
-    font-size: 9.5pt;
-    color: #000;
-    margin-top: 4pt;
+    font-size: 8.9pt;
+    color: #333;
+    margin-top: 5px;
+    line-height: 1.38;
   }
   .header-left .contact .sep {
-    color: #000;
-    margin: 0 4.5pt;
+    color: #b5b5b5;
+    margin: 0 6px;
   }
-  /* 照片：右上角 21 × 28mm（3:4），顶边距 5mm，与参考稿一致 */
   .header .photo {
-    position: absolute;
-    top: 5mm;
-    right: 16mm;
-    width: 21mm;
-    height: 28mm;
+    width: 19mm;
+    height: 25.3mm;
     object-fit: cover;
     object-position: center top;
+    border-radius: 1.5pt;
+    flex-shrink: 0;
   }
 
-  /* ==== Section title：中文 | ENGLISH + 整行下划线 ==== */
+  /* ==== Section title (clean bottom-border line + optional EN label) ==== */
   .section {
-    margin-top: 3.5pt;
+    margin-top: 8.5px;
   }
   .section:first-of-type {
-    margin-top: 0;
+    margin-top: 2px;
   }
   .section-title {
-    font-size: 12pt;
+    font-size: 10.5pt;
     font-weight: 700;
-    letter-spacing: 0.8pt;
+    letter-spacing: 0.6px;
     line-height: 1.25;
-    color: #000;
-    padding-bottom: 2.5pt;
-    border-bottom: 0.75pt solid #000;
-    margin-bottom: 2.3pt;
+    color: #111;
+    padding-bottom: 2.5px;
+    border-bottom: 1pt solid #1c1c1e;
+    margin-bottom: 5px;
   }
   .section-title .en {
-    font-family: "Times New Roman", "Times", serif;
-    font-size: 12pt;
-    font-weight: 700;
-    letter-spacing: 0;
-    margin-left: 2.5pt;
+    font-size: 8.3pt;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #666;
+    margin-left: 6px;
   }
 
-  /* ==== Education one-row table ==== */
+  /* ==== Optional Core Positioning (max 2 lines) ==== */
+  .summary {
+    margin: 0;
+    font-size: 9pt;
+    line-height: 1.44;
+    color: #222;
+  }
+  .summary b,
+  .summary strong {
+    font-weight: 700;
+    color: #111;
+  }
+
+  /* ==== Education row ==== */
   .edu-row {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 12px;
-    font-size: 10pt;
+    gap: 10px;
+    padding: 1px 0;
+    font-size: 9.2pt;
     line-height: 1.4;
   }
-  .edu-fields {
+  .edu-main {
     display: flex;
     flex-wrap: wrap;
-    column-gap: 12px;
+    align-items: baseline;
+    column-gap: 10px;
     row-gap: 2px;
     min-width: 0;
   }
-  .edu-row .edu-school {
-    font-size: 11.5pt;
+  .edu-school {
+    font-size: 9.9pt;
     font-weight: 700;
-    letter-spacing: 0.5pt;
-    color: #000;
+    color: #111;
     white-space: nowrap;
   }
-  .edu-row .edu-major {
+  .edu-major,
+  .edu-meta {
+    color: #222;
     white-space: nowrap;
   }
-  .edu-row .edu-level {
-    white-space: nowrap;
-  }
-  .edu-row .date {
-    font-family: "Times New Roman", "Times", serif;
-    font-size: 9pt;
+  .edu-date {
+    font-size: 8.7pt;
     color: #555;
     white-space: nowrap;
     margin-left: auto;
   }
-  .edu-note {
-    font-size: 9.5pt;
-    line-height: 1.5;
-    color: #333;
-    margin-top: 0;
-  }
 
-  /* ==== Item header (project / job) ==== */
+  /* ==== Item header (internship / project / campus) ==== */
   .item {
-    margin-top: 2.75pt;
+    margin-top: 5.5px;
     break-inside: avoid;
+  }
+  .item:first-of-type {
+    margin-top: 1px;
   }
   .item-head {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin-bottom: 2.25pt;
+    gap: 8px;
+    margin-bottom: 2px;
   }
   .item-title {
-    font-size: 11.5pt;
+    font-size: 9.85pt;
     font-weight: 700;
-    letter-spacing: 0.5pt;
-    color: #000;
+    color: #111;
   }
   .item-meta {
-    font-family: "Times New Roman", "Times", serif;
-    font-size: 9pt;
+    font-size: 8.7pt;
     color: #555;
+    font-weight: 500;
     white-space: nowrap;
   }
   .item-meta .role {
-    font-weight: 700;
+    margin-right: 10px;
+    font-weight: 600;
     color: #222;
-    margin-right: 6.5pt;
   }
 
-  /* ==== Bullet list：空心方形项目符号 ==== */
+  /* ==== ATS-Safe Bullets (no position:relative so PDF text order stays strict) ==== */
   ul.bullets {
     list-style: none;
     margin: 0;
     padding: 0;
   }
   ul.bullets li {
-    position: relative;
-    padding-left: 9.75pt;
-    margin: 0;
-    font-size: 10pt;
-    line-height: 1.35;
-    color: #333;
-    text-align: justify;
+    padding-left: 11px;
+    margin: 0 0 2.5px 0;
+    font-size: 9pt;
+    line-height: 1.44;
+    color: #222;
+    text-align: left;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' viewBox='0 0 6 6'%3E%3Crect x='1' y='1' width='4' height='4' fill='%231c1c1e'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 3.4px 3.4px;
+    background-position: 1px 6.5px;
   }
-  ul.bullets li::before {
-    content: "";
-    position: absolute;
-    left: 2.9pt;
-    top: 0.6em;
-    width: 0;
-    height: 0;
-    border: 0.75pt solid #000;
-    background: transparent;
-    transform: translateY(-50%);
-  }
-  /* 末尾「技能与补充信息」是四行短条目，行距比经历 bullet 略松 */
-  ul.bullets.skills {
-    margin-top: 0.75pt;
-  }
-  ul.bullets.skills li {
-    line-height: 1.42;
+  ul.bullets li:last-child {
+    margin-bottom: 0;
   }
   ul.bullets li b,
   ul.bullets li strong {
     font-weight: 700;
-    font-size: 10.5pt;
-    color: #000;
+    color: #111;
+  }
+
+  /* ==== Skills & others (auto-fit label width, zero dead whitespace) ==== */
+  .kv-row {
+    display: flex;
+    gap: 8px;
+    padding: 1.5px 0;
+    font-size: 8.95pt;
+    line-height: 1.42;
+  }
+  .kv-row > div:first-child {
+    flex: 0 0 auto;
+    font-weight: 700;
+    color: #111;
+    white-space: nowrap;
+  }
+  .kv-row > div:last-child {
+    flex: 1 1 auto;
+    color: #222;
   }
 </style>
 <!-- ===== 编辑层：仅浏览器里可见，打印/导出 PDF 时自动隐藏；不改动上方模板样式 ===== -->
@@ -267,7 +283,6 @@
   .toolbar button[aria-pressed="true"] { background: #1c1c1e; border-color: #1c1c1e; color: #fff; }
   .toolbar .hint { color: #7a848e; font-size: 12px; }
 
-  /* 格式工具条：仅编辑态出现 */
   .fmt { display: none; gap: 5px; align-items: center; padding-left: 8px; margin-left: 4px; border-left: 1px solid #dfe4e9; }
   body.editing .fmt { display: flex; }
   .fmt button { min-width: 32px; padding: 6px 9px; text-align: center; }
@@ -279,20 +294,16 @@
   .fmt button[data-cmd="redo"] { min-width: 0; font-weight: 400; }
   .fmt button.on { background: #e8eef5; border-color: #9db4cc; color: #1c1c1e; }
 
-  /* 单页余量指示：仅编辑态出现 */
   .pagefit { display: none; font-size: 12px; color: #5c6874; white-space: nowrap; }
   body.editing .pagefit { display: inline; }
   .pagefit.tight { color: #8a6100; font-weight: 600; }
   .pagefit.over { color: #b3261e; font-weight: 600; }
 
-  /* 舞台：屏幕上给工具栏留位置；打印时还原 */
   .stage { padding: 64px 16px 48px; }
 
-  /* 隐私遮罩 */
   body.privacy .pii { background: #e3e8ec; color: transparent !important; border-radius: 1.5pt; }
   body.privacy .header img { filter: blur(6px); }
 
-  /* 编辑态 */
   body.editing .page { outline: 1px dashed #b9c4cf; outline-offset: 6px; }
   [contenteditable="true"]:focus { outline: none; }
 
@@ -305,7 +316,6 @@
 </head>
 <body>
 
-<!-- ===== 编辑层：浏览器里改稿用，打印/导出 PDF 时自动隐藏；不改动上方模板样式 ===== -->
 <div class="toolbar">
   <button id="btn-edit" type="button">开启编辑</button>
   <button id="btn-priv" type="button">隐藏隐私</button>
@@ -330,99 +340,79 @@
 <div class="page">
   <div class="doc" id="doc">
 
-    <!-- ============== HEADER ==============
-         有照片时去掉下面 <img> 的注释，照片放 assets/portrait.jpg；
-         没有合适照片就保持注释。不要为了填版面生成或拉伸照片。
-    -->
+    <!-- ============== HEADER ============== -->
     <div class="header">
       <div class="header-left">
-        <div class="name">{{name}}</div>
+        <div class="header-top">
+          <div class="name">{{name}}</div>
+          <div class="target">{{target_line}}</div>
+        </div>
         <div class="contact">
-          <span class="pii">{{phone}}</span><span class="sep">|</span><span class="pii">{{email}}</span>
+          <span class="pii">{{phone}}</span><span class="sep">|</span><span class="pii">{{email}}</span><span class="sep">|</span>{{contact_extra}}
         </div>
       </div>
-      <!-- <img class="photo" src="assets/portrait.jpg" alt="本人商务照" contenteditable="false" /> -->
+    </div>
+
+    <!-- ============== 核心定位（可选：仅跨专业/复合背景启用，1–2行；不启用直接删除整块） ============== -->
+    <div class="section">
+      <div class="section-title">核心定位<span class="en">PROFILE</span></div>
+      <p class="summary">{{profile_summary}}</p>
     </div>
 
     <!-- ============== 教育经历 ============== -->
     <div class="section">
-      <div class="section-title">教育经历<span class="en">| EDUCATION</span></div>
+      <div class="section-title">教育经历<span class="en">EDUCATION</span></div>
       <div class="edu-row">
-        <div class="edu-fields">
-          <div class="edu-school">{{edu_school}}</div>
-          <div class="edu-major">{{edu_major}}· {{edu_degree}}</div>
-          <div class="edu-level">{{edu_level}}</div>
+        <div class="edu-main">
+          <span class="edu-school">{{edu_school}}</span>
+          <span class="edu-major">{{edu_major}}</span>
+          <span class="edu-meta">{{edu_meta}}</span>
         </div>
-        <div class="date">{{edu_period}}</div>
+        <div class="edu-date">{{edu_period}}</div>
       </div>
-      <!-- 没有可写的主修课程就删掉这一行，不要留空标签 -->
-      <div class="edu-note">主修课程：{{edu_courses}}</div>
     </div>
 
     <!-- ============== 实习经历 ==============
-         篇幅重心：每段实习 2 条（证据特别充分时最多 3 条）；按时间倒序。
-         每条＝<b>标签：</b> + 动词开头的完整叙述（场景/问题 → 方案 → 量化结果）。
-         需要更多/更少实习时，整块复制或删除 <div class="item">…</div>。
+         篇幅重心：主角实习 2–3 条，配角实习压为 1 条；按时间倒序。
+         价值三段式：<b>能力标签：</b>痛点/场景 → 关键动作与取舍 → 业务结果/效率变化（正文不加粗）。
     -->
     <div class="section">
-      <div class="section-title">实习经历<span class="en">| INTERNSHIP EXPERIENCE</span></div>
+      <div class="section-title">实习经历<span class="en">INTERNSHIP</span></div>
 
       <div class="item">
         <div class="item-head">
           <div class="item-title">{{intern_1_org}}</div>
-          <div class="item-meta"><span class="role">{{intern_1_role}}</span><span class="date">{{intern_1_period}}</span></div>
+          <div class="item-meta"><span class="role">{{intern_1_role}}</span>{{intern_1_period}}</div>
         </div>
         <ul class="bullets">
           <li><b>{{intern_1_b1_label}}：</b>{{intern_1_b1_body}}</li>
           <li><b>{{intern_1_b2_label}}：</b>{{intern_1_b2_body}}</li>
+          <li><b>{{intern_1_b3_label}}：</b>{{intern_1_b3_body}}</li>
         </ul>
       </div>
 
       <div class="item">
         <div class="item-head">
           <div class="item-title">{{intern_2_org}}</div>
-          <div class="item-meta"><span class="role">{{intern_2_role}}</span><span class="date">{{intern_2_period}}</span></div>
+          <div class="item-meta"><span class="role">{{intern_2_role}}</span>{{intern_2_period}}</div>
         </div>
         <ul class="bullets">
           <li><b>{{intern_2_b1_label}}：</b>{{intern_2_b1_body}}</li>
           <li><b>{{intern_2_b2_label}}：</b>{{intern_2_b2_body}}</li>
         </ul>
       </div>
-
-      <div class="item">
-        <div class="item-head">
-          <div class="item-title">{{intern_3_org}}</div>
-          <div class="item-meta"><span class="role">{{intern_3_role}}</span><span class="date">{{intern_3_period}}</span></div>
-        </div>
-        <ul class="bullets">
-          <li><b>{{intern_3_b1_label}}：</b>{{intern_3_b1_body}}</li>
-          <li><b>{{intern_3_b2_label}}：</b>{{intern_3_b2_body}}</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <div class="item-head">
-          <div class="item-title">{{intern_4_org}}</div>
-          <div class="item-meta"><span class="role">{{intern_4_role}}</span><span class="date">{{intern_4_period}}</span></div>
-        </div>
-        <ul class="bullets">
-          <li><b>{{intern_4_b1_label}}：</b>{{intern_4_b1_body}}</li>
-          <li><b>{{intern_4_b2_label}}：</b>{{intern_4_b2_body}}</li>
-        </ul>
-      </div>
     </div>
 
-    <!-- ============== 实践经历 ==============
-         项目、个人作品、社会实践放这里；按岗位相关性排序，同等相关性按时间倒序。
-         每个项目 1–2 条；只保留最强的项目，不按条目数凑。
+    <!-- ============== 实践与项目经历 ==============
+         按目标岗位相关性排序；挑最强的 1–2 个展开，弱相关直接删去。
     -->
     <div class="section">
-      <div class="section-title">实践经历<span class="en">| PROJECTS &amp; PRACTICE</span></div>
+      <div class="section-title">实践与项目经历<span class="en">PROJECTS &amp; PRACTICE</span></div>
 
       <div class="item">
         <div class="item-head">
           <div class="item-title">{{practice_1_title}}</div>
-          <div class="item-meta"><span class="role">{{practice_1_role}}</span><span class="date">{{practice_1_period}}</span></div>
+          <div class="item-meta"><span class="role">{{practice_1_role}}</span>{{practice_1_period}}</div>
         </div>
         <ul class="bullets">
           <li><b>{{practice_1_b1_label}}：</b>{{practice_1_b1_body}}</li>
@@ -433,45 +423,44 @@
       <div class="item">
         <div class="item-head">
           <div class="item-title">{{practice_2_title}}</div>
-          <div class="item-meta"><span class="role">{{practice_2_role}}</span><span class="date">{{practice_2_period}}</span></div>
+          <div class="item-meta"><span class="role">{{practice_2_role}}</span>{{practice_2_period}}</div>
         </div>
         <ul class="bullets">
           <li><b>{{practice_2_b1_label}}：</b>{{practice_2_b1_body}}</li>
-          <li><b>{{practice_2_b2_label}}：</b>{{practice_2_b2_body}}</li>
         </ul>
       </div>
     </div>
 
-    <!-- ============== 校园经历 ==============
-         学生工作、社团、志愿服务放这里；每条 1–2 条 bullet，不展开成长篇。
-    -->
+    <!-- ============== 校园经历（仅保留与岗位相关的 1 段，弱相关可删整块） ============== -->
     <div class="section">
-      <div class="section-title">校园经历<span class="en">| CAMPUS EXPERIENCE</span></div>
+      <div class="section-title">校园经历<span class="en">CAMPUS</span></div>
 
       <div class="item">
         <div class="item-head">
           <div class="item-title">{{campus_1_title}}</div>
-          <div class="item-meta"><span class="role">{{campus_1_role}}</span><span class="date">{{campus_1_period}}</span></div>
+          <div class="item-meta"><span class="role">{{campus_1_role}}</span>{{campus_1_period}}</div>
         </div>
         <ul class="bullets">
           <li><b>{{campus_1_b1_label}}：</b>{{campus_1_b1_body}}</li>
-          <li><b>{{campus_1_b2_label}}：</b>{{campus_1_b2_body}}</li>
         </ul>
       </div>
     </div>
 
-    <!-- ============== 技能与补充信息 ==============
-         固定四行，也用 bullets：专业技能 / 语言能力 / 荣誉奖项 / 兴趣爱好。
-         没有的整行删掉；不写「抗压、责任心强」这类个人特质。
-    -->
+    <!-- ============== 技能与其他 ============== -->
     <div class="section">
-      <div class="section-title">技能与补充信息<span class="en">| SKILLS &amp; ADDITIONAL INFORMATION</span></div>
-      <ul class="bullets skills">
-        <li><b>专业技能：</b>{{skill_items}}</li>
-        <li><b>语言能力：</b>{{language_items}}</li>
-        <li><b>荣誉奖项：</b>{{honor_items}}</li>
-        <li><b>兴趣爱好：</b>{{interest_items}}</li>
-      </ul>
+      <div class="section-title">技能与其他<span class="en">SKILLS &amp; OTHERS</span></div>
+      <div class="kv-row">
+        <div>技能工具：</div>
+        <div>{{skills}}</div>
+      </div>
+      <div class="kv-row">
+        <div>语言荣誉：</div>
+        <div>{{lang_honors}}</div>
+      </div>
+      <div class="kv-row">
+        <div>个人优势：</div>
+        <div>{{traits}}</div>
+      </div>
     </div>
 
   </div>
@@ -493,10 +482,8 @@
   var pageEl = document.querySelector('.page');
   var lastRange = null;
 
-  /* 照片设为不可编辑：避免误删照片、也避免编辑态里拖出占位框 */
   doc.querySelectorAll('img').forEach(function(img){ img.setAttribute('contenteditable', 'false'); });
 
-  /* --- 隐私模式：?privacy=1 时默认开启 --- */
   var q = new URLSearchParams(location.search);
   function setPrivacy(on){
     document.body.classList.toggle('privacy', on);
@@ -508,7 +495,6 @@
     setPrivacy(!document.body.classList.contains('privacy'));
   });
 
-  /* --- 编辑模式 --- */
   function setEdit(on){
     document.body.classList.toggle('editing', on);
     doc.setAttribute('contenteditable', on ? 'true' : 'false');
@@ -524,10 +510,8 @@
     setEdit(!document.body.classList.contains('editing'));
   });
 
-  /* --- 导出 PDF：调用浏览器打印（工具栏自动隐藏） --- */
   bPrt.addEventListener('click', function(){ window.print(); });
 
-  /* --- 保存：写回源文件（File System Access，Chrome/Edge）或另存一份 --- */
   function cleanHtml(){
     var clone = document.documentElement.cloneNode(true);
     var b = clone.querySelector('body');
@@ -558,7 +542,6 @@
   }
   bSave.addEventListener('click', function(){ downloadHtml(''); });
 
-  /* --- 复制一句「同步投递件」：粘给 Agent，它就能重新导出 PDF --- */
   var bCopy = document.getElementById('btn-copy');
   function selfPath(){
     var p = decodeURIComponent(location.pathname || '');
@@ -589,8 +572,6 @@
   }
   bCopy.addEventListener('click', copySyncMessage);
 
-  /* 写回源文件：第一次点先选定 制作源文件/简历.html，之后一键覆盖（不产生副本）。
-     写完仍要点「导出 PDF」或跑导出命令，投递件才会更新。 */
   var fileHandle = null;
   function writeBack(){
     if(typeof window.showSaveFilePicker !== 'function'){ downloadHtml('当前浏览器不支持直接写回'); return; }
@@ -619,9 +600,6 @@
   }
   bWrite.addEventListener('click', writeBack);
 
-  /* ============ 编辑辅助：格式工具条 / 纯文本粘贴 / 单页余量 ============ */
-
-  /* 记住选中的位置：点工具条按钮前后都可能丢选区，留一份兜底 */
   function rememberRange(){
     var s = window.getSelection();
     if(s && s.rangeCount && doc.contains(s.anchorNode)){
@@ -639,7 +617,6 @@
     syncFmt();
   });
 
-  /* 选中位置当前是否是加粗/斜体/下划线，用来点亮按钮（和 Word 一样） */
   function syncFmt(){
     if(!document.body.classList.contains('editing')) return;
     fmtEl.querySelectorAll('button[data-cmd]').forEach(function(b){
@@ -649,14 +626,12 @@
     });
   }
 
-  /* 用 mousedown 而不是 click：click 会让按钮抢走焦点、选区随之丢失 */
   fmtEl.addEventListener('mousedown', function(e){
     var b = e.target.closest('button[data-cmd]');
     if(!b) return;
     e.preventDefault();
     runCmd(b.dataset.cmd);
   });
-  /* 键盘激活（Tab 到按钮后回车）走 click，此时 detail 为 0 */
   fmtEl.addEventListener('click', function(e){
     var b = e.target.closest('button[data-cmd]');
     if(b && e.detail === 0) runCmd(b.dataset.cmd);
@@ -666,7 +641,6 @@
     if(!document.body.classList.contains('editing')) return;
     restoreRange();
     doc.focus();
-    /* 生成 <b>/<i>/<u> 标签而非内联 style —— 本模板的加粗规则挂在 b 上 */
     try { document.execCommand('styleWithCSS', false, 'false'); } catch(e) {}
     try { document.execCommand(cmd, false, null); } catch(e) {}
     rememberRange();
@@ -674,7 +648,6 @@
     updateFit();
   }
 
-  /* 从 Word/WPS 粘贴时只取纯文本，避免带入外部字体字号把版式顶开 */
   doc.addEventListener('paste', function(e){
     if(!document.body.classList.contains('editing')) return;
     var t = (e.clipboardData || window.clipboardData).getData('text/plain');
@@ -684,8 +657,6 @@
     updateFit();
   });
 
-  /* 单页余量：本简历硬性一页；用 .page 宽度（=210mm）当比例尺，不受缩放影响。
-     可用高度 = 内容底 − 页面顶（含页面顶部内边距） + 页面底部内边距。 */
   function updateFit(){
     if(!pageEl || !fitEl) return;
     var pr = pageEl.getBoundingClientRect();
@@ -713,7 +684,6 @@
   doc.addEventListener('input', updateFit);
   window.addEventListener('resize', updateFit);
 
-  /* --- 窄屏自适应缩放（打印时还原 1:1） --- */
   function fit(){
     var w = stage.clientWidth - 32;
     var s = Math.min(1, w / (210 / 25.4 * 96));

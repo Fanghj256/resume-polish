@@ -25,7 +25,7 @@ async function main() {
       const container = document.querySelector('.page');
       if (!container) throw new Error('缺少 .page 容器，请使用提供的模板。');
       const rect = container.getBoundingClientRect();
-      const wrappedLabels = [...document.querySelectorAll('.bullets.skills li b')].filter(node => {
+      const wrappedLabels = [...document.querySelectorAll('.kv-row > div:first-child, .bullets.skills li b')].filter(node => {
         const range = document.createRange(); range.selectNodeContents(node);
         return range.getClientRects().length !== 1;
       }).map(node => node.textContent.trim());
@@ -34,7 +34,7 @@ async function main() {
         return lh > 0 && node.getBoundingClientRect().height > lh * 1.6;
       }).map(node => node.textContent.trim());
       const brokenImages = [...document.images].filter(img => !img.complete || img.naturalWidth === 0).map(img => img.getAttribute('src'));
-      const elements = [...container.querySelectorAll('li,.item-head,.edu-row,.header,.section-title,img')];
+      const elements = [...container.querySelectorAll('li,.item-head,.edu-row,.kv-row,.summary,.header,.section-title,img')];
       const contentBottom = Math.max(rect.top, ...elements.map(node => node.getBoundingClientRect().bottom));
       const horizontalOverflow = elements.some(node => {
         const r = node.getBoundingClientRect();

@@ -1,14 +1,17 @@
-<!-- 有合适照片时，把下面这行 <img class="photo"> 放进 resume.html 的 .header
-     （模板里已有一行注释掉的同款，取消注释即可）。
-     照片由 CSS 绝对定位在右上角：距页顶 5mm、距右页边 16mm，21 × 28mm（3:4），
-     底边与教育标题下划线齐平；照片不占正文宽度，页首左侧留 max-width 即可。
-     没有照片就整行删掉，不要留空框或灰色占位。
-     只有手机号与邮箱需要包 <span class="pii">，正文里的链接不要包。
-     页首不放「意向岗位」行：岗位名只用于文档标题，正文不写求职意向。 -->
+<!-- 用此片段替换 templates/resume.html 中的 .header。
+     - 照片使用用户项目内相对路径（如 assets/portrait.jpg），不放进 Skill 目录。
+     - 只有手机号与邮箱包 <span class="pii">，作品集/GitHub 链接不要包。
+     - 照片默认 19 × 25.3mm（3:4），保持 flex 右侧对齐避免遮挡文字；页首从紧，余量留给正文。
+     - .target 可选：不需要展示求职方向时删掉该行即可。 -->
 <div class="header">
   <div class="header-left">
-    <div class="name">{{name}}</div>
-    <div class="contact"><span class="pii">{{phone}}</span><span class="sep">|</span><span class="pii">{{email}}</span></div>
+    <div class="header-top">
+      <div class="name">{{name}}</div>
+      <div class="target">{{target_line}}</div>
+    </div>
+    <div class="contact">
+      <span class="pii">{{phone}}</span><span class="sep">|</span><span class="pii">{{email}}</span><span class="sep">|</span>{{contact_extra}}
+    </div>
   </div>
   <img class="photo" src="{{portrait_relative_path}}" alt="本人商务照" contenteditable="false" />
 </div>

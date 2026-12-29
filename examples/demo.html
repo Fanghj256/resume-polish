@@ -1,15 +1,9 @@
-<!-- 全部内容为虚构排版演示，不是任何真实求职者履历；奖项、公司、数字均为示例。 -->
-<!--
-  demo.html — 新版模板的填充示例
-  ──────────────────────────────
-  只演示版式与区块结构，事实与数字全部虚构，不能当作任何人的经历来源。
-  真实项目请从 templates/resume.html 复制后填写，不要把本示例的学校、公司、项目或奖项搬进去。
--->
+<!-- 全部内容为虚构排版演示，不是任何真实求职者履历。 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<title>示例姓名 — 产品经理</title>
+<title>示例姓名 — 产品经理（虚构演示）</title>
 <style>
   @page {
     size: A4;
@@ -24,17 +18,17 @@
     margin: 0;
     padding: 0;
     background: #fff;
-    color: #333;
-    font-family: "Times New Roman", "Times", "SimSun", "宋体",
-                 "Songti SC", "STSong", "Noto Serif CJK SC", serif;
-    font-size: 10pt;
-    line-height: 1.42;
+    color: #222;
+    font-family: "PingFang SC", "Noto Sans SC", "Source Han Sans SC",
+                 "Microsoft YaHei", "Hiragino Sans GB", "Segoe UI",
+                 "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.1pt;
+    line-height: 1.43;
   }
   .page {
-    position: relative;
     width: 210mm;
     min-height: 297mm;
-    padding: 12.25mm 16mm 10mm 16mm;
+    padding: 10.5mm 14mm 9mm 14mm;
     margin: 0 auto;
     background: #fff;
   }
@@ -43,175 +37,203 @@
   .header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 3.8pt;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1.2pt solid #1c1c1e;
+    margin-bottom: 7px;
   }
   .header-left {
     min-width: 0;
-    max-width: calc(100% - 25mm);
+    flex: 1 1 auto;
+  }
+  .header-top {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
   }
   .header-left .name {
-    font-size: 19pt;
+    font-size: 20pt;
     font-weight: 700;
-    letter-spacing: 0;
+    letter-spacing: 2px;
     line-height: 1.1;
-    color: #000;
+    color: #111;
+  }
+  .header-left .target {
+    font-size: 9.6pt;
+    font-weight: 600;
+    color: #333;
   }
   .header-left .contact {
-    font-size: 9.5pt;
-    color: #000;
-    margin-top: 4pt;
+    font-size: 8.9pt;
+    color: #333;
+    margin-top: 5px;
+    line-height: 1.38;
   }
   .header-left .contact .sep {
-    color: #000;
-    margin: 0 4.5pt;
+    color: #b5b5b5;
+    margin: 0 6px;
   }
-  /* 照片：右上角 21 × 28mm（3:4），顶边距 5mm，与参考稿一致 */
   .header .photo {
-    position: absolute;
-    top: 5mm;
-    right: 16mm;
-    width: 21mm;
-    height: 28mm;
+    width: 19mm;
+    height: 25.3mm;
     object-fit: cover;
     object-position: center top;
+    border-radius: 1.5pt;
+    flex-shrink: 0;
   }
 
-  /* ==== Section title：中文 | ENGLISH + 整行下划线 ==== */
+  /* ==== Section title (clean bottom-border line + optional EN label) ==== */
   .section {
-    margin-top: 3.5pt;
+    margin-top: 8.5px;
   }
   .section:first-of-type {
-    margin-top: 0;
+    margin-top: 2px;
   }
   .section-title {
-    font-size: 12pt;
+    font-size: 10.5pt;
     font-weight: 700;
-    letter-spacing: 0.8pt;
+    letter-spacing: 0.6px;
     line-height: 1.25;
-    color: #000;
-    padding-bottom: 2.5pt;
-    border-bottom: 0.75pt solid #000;
-    margin-bottom: 2.3pt;
+    color: #111;
+    padding-bottom: 2.5px;
+    border-bottom: 1pt solid #1c1c1e;
+    margin-bottom: 5px;
   }
   .section-title .en {
-    font-family: "Times New Roman", "Times", serif;
-    font-size: 12pt;
-    font-weight: 700;
-    letter-spacing: 0;
-    margin-left: 2.5pt;
+    font-size: 8.3pt;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #666;
+    margin-left: 6px;
   }
 
-  /* ==== Education one-row table ==== */
+  /* ==== Optional Core Positioning (max 2 lines) ==== */
+  .summary {
+    margin: 0;
+    font-size: 9pt;
+    line-height: 1.44;
+    color: #222;
+  }
+  .summary b,
+  .summary strong {
+    font-weight: 700;
+    color: #111;
+  }
+
+  /* ==== Education row ==== */
   .edu-row {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 12px;
-    font-size: 10pt;
+    gap: 10px;
+    padding: 1px 0;
+    font-size: 9.2pt;
     line-height: 1.4;
   }
-  .edu-fields {
+  .edu-main {
     display: flex;
     flex-wrap: wrap;
-    column-gap: 12px;
+    align-items: baseline;
+    column-gap: 10px;
     row-gap: 2px;
     min-width: 0;
   }
-  .edu-row .edu-school {
-    font-size: 11.5pt;
+  .edu-school {
+    font-size: 9.9pt;
     font-weight: 700;
-    letter-spacing: 0.5pt;
-    color: #000;
+    color: #111;
     white-space: nowrap;
   }
-  .edu-row .edu-major {
+  .edu-major,
+  .edu-meta {
+    color: #222;
     white-space: nowrap;
   }
-  .edu-row .edu-level {
-    white-space: nowrap;
-  }
-  .edu-row .date {
-    font-family: "Times New Roman", "Times", serif;
-    font-size: 9pt;
+  .edu-date {
+    font-size: 8.7pt;
     color: #555;
     white-space: nowrap;
     margin-left: auto;
   }
-  .edu-note {
-    font-size: 9.5pt;
-    line-height: 1.5;
-    color: #333;
-    margin-top: 0;
-  }
 
-  /* ==== Item header (project / job) ==== */
+  /* ==== Item header (internship / project / campus) ==== */
   .item {
-    margin-top: 2.75pt;
+    margin-top: 5.5px;
     break-inside: avoid;
+  }
+  .item:first-of-type {
+    margin-top: 1px;
   }
   .item-head {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin-bottom: 2.25pt;
+    gap: 8px;
+    margin-bottom: 2px;
   }
   .item-title {
-    font-size: 11.5pt;
+    font-size: 9.85pt;
     font-weight: 700;
-    letter-spacing: 0.5pt;
-    color: #000;
+    color: #111;
   }
   .item-meta {
-    font-family: "Times New Roman", "Times", serif;
-    font-size: 9pt;
+    font-size: 8.7pt;
     color: #555;
+    font-weight: 500;
     white-space: nowrap;
   }
   .item-meta .role {
-    font-weight: 700;
+    margin-right: 10px;
+    font-weight: 600;
     color: #222;
-    margin-right: 6.5pt;
   }
 
-  /* ==== Bullet list：空心方形项目符号 ==== */
+  /* ==== ATS-Safe Bullets (no position:relative so PDF text order stays strict) ==== */
   ul.bullets {
     list-style: none;
     margin: 0;
     padding: 0;
   }
   ul.bullets li {
-    position: relative;
-    padding-left: 9.75pt;
-    margin: 0;
-    font-size: 10pt;
-    line-height: 1.35;
-    color: #333;
-    text-align: justify;
+    padding-left: 11px;
+    margin: 0 0 2.5px 0;
+    font-size: 9pt;
+    line-height: 1.44;
+    color: #222;
+    text-align: left;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' viewBox='0 0 6 6'%3E%3Crect x='1' y='1' width='4' height='4' fill='%231c1c1e'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 3.4px 3.4px;
+    background-position: 1px 6.5px;
   }
-  ul.bullets li::before {
-    content: "";
-    position: absolute;
-    left: 2.9pt;
-    top: 0.6em;
-    width: 0;
-    height: 0;
-    border: 0.75pt solid #000;
-    background: transparent;
-    transform: translateY(-50%);
-  }
-  /* 末尾「技能与补充信息」是四行短条目，行距比经历 bullet 略松 */
-  ul.bullets.skills {
-    margin-top: 0.75pt;
-  }
-  ul.bullets.skills li {
-    line-height: 1.42;
+  ul.bullets li:last-child {
+    margin-bottom: 0;
   }
   ul.bullets li b,
   ul.bullets li strong {
     font-weight: 700;
-    font-size: 10.5pt;
-    color: #000;
+    color: #111;
+  }
+
+  /* ==== Skills & others (auto-fit label width, zero dead whitespace) ==== */
+  .kv-row {
+    display: flex;
+    gap: 8px;
+    padding: 1.5px 0;
+    font-size: 8.95pt;
+    line-height: 1.42;
+  }
+  .kv-row > div:first-child {
+    flex: 0 0 auto;
+    font-weight: 700;
+    color: #111;
+    white-space: nowrap;
+  }
+  .kv-row > div:last-child {
+    flex: 1 1 auto;
+    color: #222;
   }
 </style>
 <!-- ===== 编辑层：仅浏览器里可见，打印/导出 PDF 时自动隐藏；不改动上方模板样式 ===== -->
@@ -246,7 +268,6 @@
   .toolbar button[aria-pressed="true"] { background: #1c1c1e; border-color: #1c1c1e; color: #fff; }
   .toolbar .hint { color: #7a848e; font-size: 12px; }
 
-  /* 格式工具条：仅编辑态出现 */
   .fmt { display: none; gap: 5px; align-items: center; padding-left: 8px; margin-left: 4px; border-left: 1px solid #dfe4e9; }
   body.editing .fmt { display: flex; }
   .fmt button { min-width: 32px; padding: 6px 9px; text-align: center; }
@@ -258,20 +279,16 @@
   .fmt button[data-cmd="redo"] { min-width: 0; font-weight: 400; }
   .fmt button.on { background: #e8eef5; border-color: #9db4cc; color: #1c1c1e; }
 
-  /* 单页余量指示：仅编辑态出现 */
   .pagefit { display: none; font-size: 12px; color: #5c6874; white-space: nowrap; }
   body.editing .pagefit { display: inline; }
   .pagefit.tight { color: #8a6100; font-weight: 600; }
   .pagefit.over { color: #b3261e; font-weight: 600; }
 
-  /* 舞台：屏幕上给工具栏留位置；打印时还原 */
   .stage { padding: 64px 16px 48px; }
 
-  /* 隐私遮罩 */
   body.privacy .pii { background: #e3e8ec; color: transparent !important; border-radius: 1.5pt; }
   body.privacy .header img { filter: blur(6px); }
 
-  /* 编辑态 */
   body.editing .page { outline: 1px dashed #b9c4cf; outline-offset: 6px; }
   [contenteditable="true"]:focus { outline: none; }
 
@@ -284,7 +301,6 @@
 </head>
 <body>
 
-<!-- ===== 编辑层：浏览器里改稿用，打印/导出 PDF 时自动隐藏；不改动上方模板样式 ===== -->
 <div class="toolbar">
   <button id="btn-edit" type="button">开启编辑</button>
   <button id="btn-priv" type="button">隐藏隐私</button>
@@ -309,147 +325,118 @@
 <div class="page">
   <div class="doc" id="doc">
 
-    <!-- ============== HEADER ==============
-         有照片时去掉下面 <img> 的注释，照片放 assets/portrait.jpg；
-         没有合适照片就保持注释。不要为了填版面生成或拉伸照片。
-    -->
     <div class="header">
       <div class="header-left">
-        <div class="name">示例姓名</div>
+        <div class="header-top">
+          <div class="name">示例姓名</div>
+          <div class="target">求职方向：B 端 / AI 工具产品经理（虚构演示）</div>
+        </div>
         <div class="contact">
-          <span class="pii">电话待填写</span><span class="sep">|</span><span class="pii">candidate@example.com</span>
+          <span class="pii">138-0000-0000</span><span class="sep">|</span><span class="pii">candidate@example.com</span><span class="sep">|</span>github.com/example-demo
         </div>
       </div>
-      <img class="photo" src="portrait-placeholder.svg" alt="照片占位" contenteditable="false" />
+      <img class="photo" src="portrait-placeholder.svg" alt="本人商务照" contenteditable="false" />
     </div>
 
-    <!-- ============== 教育经历 ============== -->
     <div class="section">
-      <div class="section-title">教育经历<span class="en">| EDUCATION</span></div>
+      <div class="section-title">核心定位<span class="en">PROFILE</span></div>
+      <p class="summary">兼具 B 端流程工具与内容运营实践背景，擅长从一线业务痛点抽象最小可行方案，用“手工小步验证 → 拆阶段研发 → 数据复盘”推动真实提效。</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">教育经历<span class="en">EDUCATION</span></div>
       <div class="edu-row">
-        <div class="edu-fields">
-          <div class="edu-school">示例大学（虚构）</div>
-          <div class="edu-major">信息管理与信息系统· 管理学学士</div>
-          <div class="edu-level">本科</div>
+        <div class="edu-main">
+          <span class="edu-school">示例大学（虚构）</span>
+          <span class="edu-major">信息管理与信息系统</span>
+          <span class="edu-meta">本科 · GPA 3.7 / 4.0</span>
         </div>
-        <div class="date">2019.09—2023.06</div>
+        <div class="edu-date">2019.09—2023.06</div>
       </div>
-      <div class="edu-note">主修课程：数据结构、数据库原理、管理信息系统、统计学、运筹学等</div>
     </div>
 
-    <!-- ============== 实习经历 ==============
-         篇幅重心：每段实习 2 条（证据特别充分时最多 3 条）；按时间倒序。
-         每条＝<b>标签：</b> + 动词开头的完整叙述（场景/问题 → 方案 → 量化结果）。
-         需要更多/更少实习时，整块复制或删除 <div class="item">…</div>。
-    -->
     <div class="section">
-      <div class="section-title">实习经历<span class="en">| INTERNSHIP EXPERIENCE</span></div>
+      <div class="section-title">实习经历<span class="en">INTERNSHIP</span></div>
 
       <div class="item">
         <div class="item-head">
           <div class="item-title">示例科技有限公司（虚构）</div>
-          <div class="item-meta"><span class="role">产品实习生</span><span class="date">2022.07—2023.01</span></div>
+          <div class="item-meta"><span class="role">产品实习生</span>2022.07—2023.01</div>
         </div>
         <ul class="bullets">
-          <li><b>需求梳理：</b>接手客户服务工具时，支持记录散在三处、同类问题反复被提；梳理受理、分派、处理、关闭四段规则，形成状态流转图与字段说明，被研发直接用作开发依据。</li>
-          <li><b>流程验证：</b>针对工单状态不透明导致重复催问的问题，先用手工表格跑通一周真实工单，再按验证结果拆出基础受理与责任分派两个阶段上线，客服重复催问从每天十余次降到个位数。</li>
+          <li><b>工单流转重构：</b>针对客户支持记录散落三处、同类问题反复被提的痛点，抽象受理、分派、处理、关闭四段状态与必填字段规范，直接作为研发首版开发依据落地。</li>
+          <li><b>小步验证降本：</b>针对工单状态不透明导致的频繁催问，先用手工表格跑通一周真实工单，据此放弃一次性全量重构、改为分两期上线，上线后客服日均重复催问由十余次降至个位数。</li>
+          <li><b>试用闭环迭代：</b>组织一线客服两轮试用并将 40 余条反馈归类为“规则缺失／交互障碍／说明不清”分流修复，确保新流程首周零回退稳定承接日常单量。</li>
         </ul>
       </div>
 
       <div class="item">
         <div class="item-head">
           <div class="item-title">示例信息服务公司（虚构）</div>
-          <div class="item-meta"><span class="role">运营助理</span><span class="date">2021.07—2021.12</span></div>
+          <div class="item-meta"><span class="role">运营助理</span>2021.07—2021.12</div>
         </div>
         <ul class="bullets">
-          <li><b>内容生产：</b>负责公众号选题与排版，把零散素材整理成固定栏目；四个月内稳定周更，单篇平均阅读由约 400 提升到 1,200。</li>
-          <li><b>数据复盘：</b>按阅读、转发、收藏三项做每周归因，发现“案例拆解”类内容转发率最高，据此调整选题配比，该类内容占比从两成提到四成。</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <div class="item-head">
-          <div class="item-title">示例文化传媒公司（虚构）</div>
-          <div class="item-meta"><span class="role">新媒体实习生</span><span class="date">2020.07—2020.09</span></div>
-        </div>
-        <ul class="bullets">
-          <li><b>素材整理：</b>把三个月的活动照片与录音整理成可检索素材库，按活动、人物、场景三类打标，做回顾内容时的检索时间从半天压到十几分钟。</li>
-          <li><b>初稿撰写：</b>独立完成 6 篇活动通稿初稿并按编辑意见改到可发布，其中 3 篇被本地媒体转载。</li>
-        </ul>
-      </div>
-
-      <div class="item">
-        <div class="item-head">
-          <div class="item-title">示例咨询工作室（虚构）</div>
-          <div class="item-meta"><span class="role">研究助理</span><span class="date">2019.07—2019.09</span></div>
-        </div>
-        <ul class="bullets">
-          <li><b>资料整理：</b>围绕行业访谈整理公开资料与政策文件，按主题建立索引，汇总成 20 页背景材料供项目组使用。</li>
-          <li><b>访谈记录：</b>参与 5 场访谈的记录与要点提炼，把口述内容整理成结构化纪要，逐条标注待核实信息。</li>
+          <li><b>栏目化运营与归因：</b>将零散推送重整为固定周更栏目，并按阅读、转发、收藏做周度归因；识别“案例拆解”转发率最高后将其选题占比由 20% 提至 40%，四个月内单篇均阅由约 400 提升至 1,200。</li>
+          <li><b>素材检索提效：</b>针对活动回顾素材散落个人硬盘、查找耗时半天的问题，建立“活动／人物／场景”三级检索规范并沉淀模板，将内容复盘与二次调用准备耗时压缩至 15 分钟内。</li>
         </ul>
       </div>
     </div>
 
-    <!-- ============== 实践经历 ==============
-         项目、个人作品、社会实践放这里；按岗位相关性排序，同等相关性按时间倒序。
-         每个项目 1–2 条；只保留最强的项目，不按条目数凑。
-    -->
     <div class="section">
-      <div class="section-title">实践经历<span class="en">| PROJECTS &amp; PRACTICE</span></div>
+      <div class="section-title">实践与项目经历<span class="en">PROJECTS &amp; PRACTICE</span></div>
 
       <div class="item">
         <div class="item-head">
-          <div class="item-title">客户知识库产品改版（虚构）</div>
-          <div class="item-meta"><span class="role">产品负责人</span><span class="date">2025.03—2025.08</span></div>
+          <div class="item-title">客户知识库检索改版（虚构）</div>
+          <div class="item-meta"><span class="role">产品负责人</span>2025.03—2025.08</div>
         </div>
         <ul class="bullets">
-          <li><b>问题定位：</b>客户查资料要先翻三份文档、术语各处不一致；结合 12 次访谈与支持记录，把问题归为术语、检索、筛选三类，明确本轮只解决前两类。</li>
-          <li><b>方案取舍：</b>提出分类导航＋搜索筛选＋结果摘要三套方案，协调研发评估成本后先做前两项；用可交互原型验证操作路径，把反馈转成 23 条可追踪修改项，上线后首月检索失败率由 31% 降到 9%。</li>
+          <li><b>痛点聚焦与范围取舍：</b>结合 12 次一线访谈与历史支持单，定位“术语不统一”与“检索路径长”两大主因；协调研发评估投入产出比后，砍掉高成本摘要功能、优先交付分类导航与筛选检索。</li>
+          <li><b>原型验收与结果：</b>用可交互原型前置暴露 23 处操作断点并跟进验收，上线首月自助检索失败率由 31% 降至 9%。</li>
         </ul>
       </div>
 
       <div class="item">
         <div class="item-head">
-          <div class="item-title">移动预约流程优化（虚构）</div>
-          <div class="item-meta"><span class="role">产品经理</span><span class="date">2024.08—2024.12</span></div>
+          <div class="item-title">移动端预约流程精简（虚构）</div>
+          <div class="item-meta"><span class="role">产品经理</span>2024.08—2024.12</div>
         </div>
         <ul class="bullets">
-          <li><b>流程拆解：</b>预约到变更共 7 步、用户要重复填写 5 项信息；按“必填／可推断／可后补”重排字段，建立正常流程与异常处理说明。</li>
-          <li><b>验收与迭代：</b>组织业务方按真实场景走查 20 条用例，记录问题并按责任人分流，上线后变更类客服工单下降约四成。</li>
+          <li><b>字段瘦身与异常兜底：</b>原预约变更需 7 步且重复填 5 项信息；按“必填／可推断／可后补”重排路径并补齐 20 条业务走查用例，上线后变更类客服工单下降约 40%。</li>
+          <li><b>埋点复盘与二期收敛：</b>上线首月追踪各步骤流失漏斗，发现 60% 放弃集中在时间选择页，推动研发补齐“最近可约时段默认推荐”，预约提交转化率环比再提升 11 个百分点。</li>
         </ul>
       </div>
     </div>
 
-    <!-- ============== 校园经历 ==============
-         学生工作、社团、志愿服务放这里；每条 1–2 条 bullet，不展开成长篇。
-    -->
     <div class="section">
-      <div class="section-title">校园经历<span class="en">| CAMPUS EXPERIENCE</span></div>
+      <div class="section-title">校园经历<span class="en">CAMPUS</span></div>
 
       <div class="item">
         <div class="item-head">
           <div class="item-title">示例大学学生科技协会（虚构）</div>
-          <div class="item-meta"><span class="role">会长</span><span class="date">2021.09—2022.06</span></div>
+          <div class="item-meta"><span class="role">会长</span>2021.09—2022.06</div>
         </div>
         <ul class="bullets">
-          <li><b>赛事组织：</b>接手时赛事报名不足 30 人、流程靠口头传递；重写赛制与报名表、把宣传拆到三个渠道，最终 96 人参赛、现场零投诉。</li>
-          <li><b>团队搭建：</b>把赛事筹备拆成宣传、赛务、外联三组并各设负责人，形成可移交的筹备清单，下一届沿用。</li>
+          <li><b>赛事流程标准化：</b>针对往届报名不足 30 人、协作靠口头传话的问题，重写赛制与三渠道宣发路径，拆分宣传／赛务／外联清单，最终 96 人完赛零投诉，筹备 SOP 被下一届沿用。</li>
+          <li><b>跨校外联与资源复用：</b>统筹 4 所周边高校协会社群交叉宣发并对接 2 家校外技术社区提供评审支持，实现零预算扩圈与赛后复盘文档沉淀。</li>
         </ul>
       </div>
     </div>
 
-    <!-- ============== 技能与补充信息 ==============
-         固定四行，也用 bullets：专业技能 / 语言能力 / 荣誉奖项 / 兴趣爱好。
-         没有的整行删掉；不写「抗压、责任心强」这类个人特质。
-    -->
     <div class="section">
-      <div class="section-title">技能与补充信息<span class="en">| SKILLS &amp; ADDITIONAL INFORMATION</span></div>
-      <ul class="bullets skills">
-        <li><b>专业技能：</b>SQL 与表格取数、Axure / Figma 原型、Python 基础数据处理。</li>
-        <li><b>语言能力：</b>大学英语六级（CET-6）；普通话二级甲等。</li>
-        <li><b>荣誉奖项：</b>示例大学一等奖学金（2021、2022）；校级创新创业大赛二等奖。</li>
-        <li><b>兴趣爱好：</b>长跑（半马 1 小时 52 分）、游泳、城市徒步。</li>
-      </ul>
+      <div class="section-title">技能与其他<span class="en">SKILLS &amp; OTHERS</span></div>
+      <div class="kv-row">
+        <div>技能工具：</div>
+        <div>SQL 独立取数与归因分析；原型设计与业务流程建模；熟练使用 AI 工具搭建资料整理与初稿核校工作流。</div>
+      </div>
+      <div class="kv-row">
+        <div>语言荣誉：</div>
+        <div>大学英语六级（CET-6）；本页全部为虚构排版演示，不代表任何真实求职者履历。</div>
+      </div>
+      <div class="kv-row">
+        <div>个人优势：</div>
+        <div>习惯先做低成本手工跑通再决定研发投入，善于用业务指标而非功能数量衡量产出，跨团队推进沟通直接清晰。</div>
+      </div>
     </div>
 
   </div>
@@ -471,10 +458,8 @@
   var pageEl = document.querySelector('.page');
   var lastRange = null;
 
-  /* 照片设为不可编辑：避免误删照片、也避免编辑态里拖出占位框 */
   doc.querySelectorAll('img').forEach(function(img){ img.setAttribute('contenteditable', 'false'); });
 
-  /* --- 隐私模式：?privacy=1 时默认开启 --- */
   var q = new URLSearchParams(location.search);
   function setPrivacy(on){
     document.body.classList.toggle('privacy', on);
@@ -486,7 +471,6 @@
     setPrivacy(!document.body.classList.contains('privacy'));
   });
 
-  /* --- 编辑模式 --- */
   function setEdit(on){
     document.body.classList.toggle('editing', on);
     doc.setAttribute('contenteditable', on ? 'true' : 'false');
@@ -502,10 +486,8 @@
     setEdit(!document.body.classList.contains('editing'));
   });
 
-  /* --- 导出 PDF：调用浏览器打印（工具栏自动隐藏） --- */
   bPrt.addEventListener('click', function(){ window.print(); });
 
-  /* --- 保存：写回源文件（File System Access，Chrome/Edge）或另存一份 --- */
   function cleanHtml(){
     var clone = document.documentElement.cloneNode(true);
     var b = clone.querySelector('body');
@@ -536,7 +518,6 @@
   }
   bSave.addEventListener('click', function(){ downloadHtml(''); });
 
-  /* --- 复制一句「同步投递件」：粘给 Agent，它就能重新导出 PDF --- */
   var bCopy = document.getElementById('btn-copy');
   function selfPath(){
     var p = decodeURIComponent(location.pathname || '');
@@ -567,8 +548,6 @@
   }
   bCopy.addEventListener('click', copySyncMessage);
 
-  /* 写回源文件：第一次点先选定 制作源文件/简历.html，之后一键覆盖（不产生副本）。
-     写完仍要点「导出 PDF」或跑导出命令，投递件才会更新。 */
   var fileHandle = null;
   function writeBack(){
     if(typeof window.showSaveFilePicker !== 'function'){ downloadHtml('当前浏览器不支持直接写回'); return; }
@@ -597,9 +576,6 @@
   }
   bWrite.addEventListener('click', writeBack);
 
-  /* ============ 编辑辅助：格式工具条 / 纯文本粘贴 / 单页余量 ============ */
-
-  /* 记住选中的位置：点工具条按钮前后都可能丢选区，留一份兜底 */
   function rememberRange(){
     var s = window.getSelection();
     if(s && s.rangeCount && doc.contains(s.anchorNode)){
@@ -617,7 +593,6 @@
     syncFmt();
   });
 
-  /* 选中位置当前是否是加粗/斜体/下划线，用来点亮按钮（和 Word 一样） */
   function syncFmt(){
     if(!document.body.classList.contains('editing')) return;
     fmtEl.querySelectorAll('button[data-cmd]').forEach(function(b){
@@ -627,14 +602,12 @@
     });
   }
 
-  /* 用 mousedown 而不是 click：click 会让按钮抢走焦点、选区随之丢失 */
   fmtEl.addEventListener('mousedown', function(e){
     var b = e.target.closest('button[data-cmd]');
     if(!b) return;
     e.preventDefault();
     runCmd(b.dataset.cmd);
   });
-  /* 键盘激活（Tab 到按钮后回车）走 click，此时 detail 为 0 */
   fmtEl.addEventListener('click', function(e){
     var b = e.target.closest('button[data-cmd]');
     if(b && e.detail === 0) runCmd(b.dataset.cmd);
@@ -644,7 +617,6 @@
     if(!document.body.classList.contains('editing')) return;
     restoreRange();
     doc.focus();
-    /* 生成 <b>/<i>/<u> 标签而非内联 style —— 本模板的加粗规则挂在 b 上 */
     try { document.execCommand('styleWithCSS', false, 'false'); } catch(e) {}
     try { document.execCommand(cmd, false, null); } catch(e) {}
     rememberRange();
@@ -652,7 +624,6 @@
     updateFit();
   }
 
-  /* 从 Word/WPS 粘贴时只取纯文本，避免带入外部字体字号把版式顶开 */
   doc.addEventListener('paste', function(e){
     if(!document.body.classList.contains('editing')) return;
     var t = (e.clipboardData || window.clipboardData).getData('text/plain');
@@ -662,8 +633,6 @@
     updateFit();
   });
 
-  /* 单页余量：本简历硬性一页；用 .page 宽度（=210mm）当比例尺，不受缩放影响。
-     可用高度 = 内容底 − 页面顶（含页面顶部内边距） + 页面底部内边距。 */
   function updateFit(){
     if(!pageEl || !fitEl) return;
     var pr = pageEl.getBoundingClientRect();
@@ -691,7 +660,6 @@
   doc.addEventListener('input', updateFit);
   window.addEventListener('resize', updateFit);
 
-  /* --- 窄屏自适应缩放（打印时还原 1:1） --- */
   function fit(){
     var w = stage.clientWidth - 32;
     var s = Math.min(1, w / (210 / 25.4 * 96));

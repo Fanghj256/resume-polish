@@ -1,5 +1,5 @@
-// 单页量尺：逐条列出每个 li / item-head / 技能行 的毫米高度与估算行数，压单页时用它定位该删哪一行。
-// 余量口径与 HTML 编辑层的「只剩 Xmm」一致：297 −（内容底 − 页顶 + 页面底边距）。
+// 单页量尺：逐条列出每个 li / kv-row / item-head 的毫米高度与估算行数，压单页时用它定位该删哪一行。
+// 余量口径与 HTML 编辑层的「只剩 Xmm」一致：297 −（内容底 − 页顶 + 9mm 底边距）。
 import fs from 'node:fs/promises';
 import { arg, launch, openLocalPage, requireHtmlPath } from './browser.mjs';
 
@@ -18,7 +18,7 @@ try {
     const padTopMm = (parseFloat(cs.paddingTop) || 0) * 25.4 / 96;
     const padBottomMm = (parseFloat(cs.paddingBottom) || 0) * 25.4 / 96;
     const px2mm = v => v / (rect.width / 210);
-    const elements = [...container.querySelectorAll('li,.item-head,.edu-row,.header,.section-title,img')];
+    const elements = [...container.querySelectorAll('li,.item-head,.edu-row,.kv-row,.summary,.header,.section-title,img')];
     const contentBottom = Math.max(rect.top, ...elements.map(n => n.getBoundingClientRect().bottom));
     const usedMm = px2mm(contentBottom - rect.top) + padBottomMm;
     const lines = [];
@@ -32,6 +32,14 @@ try {
           const rows = Math.round((li.getBoundingClientRect().height - 2) / lh);
           lines.push(`      li ${px2mm(li.getBoundingClientRect().height).toFixed(1)}mm ~${rows}行 | ${li.textContent.trim().slice(0, 28)}`);
         });
+      });
+      sec.querySelectorAll(':scope > .summary').forEach(p => {
+        const lh = parseFloat(getComputedStyle(p).lineHeight);
+        lines.push(`  summary ${px2mm(p.getBoundingClientRect().height).toFixed(1)}mm ~${Math.round(p.getBoundingClientRect().height / lh)}行 | ${p.textContent.trim().slice(0, 30)}`);
+      });
+      sec.querySelectorAll(':scope > .kv-row').forEach(kv => {
+        const lh = parseFloat(getComputedStyle(kv).lineHeight);
+        lines.push(`  kv ${px2mm(kv.getBoundingClientRect().height).toFixed(1)}mm ~${Math.round((kv.getBoundingClientRect().height - 2) / lh)}行 | ${kv.children[0].textContent.trim()}`);
       });
       sec.querySelectorAll(':scope > ul.bullets > li').forEach(li => {
         const lh = parseFloat(getComputedStyle(li).lineHeight);
